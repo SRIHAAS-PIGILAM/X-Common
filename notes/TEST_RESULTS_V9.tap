@@ -1,0 +1,1306 @@
+TAP version 13
+# Subtest: expression 2+3*4
+ok 1 - expression 2+3*4
+  ---
+  duration_ms: 3.33336
+  type: 'test'
+  ...
+# Subtest: expression (2+3)*4
+ok 2 - expression (2+3)*4
+  ---
+  duration_ms: 0.241285
+  type: 'test'
+  ...
+# Subtest: expression 2^3^2
+ok 3 - expression 2^3^2
+  ---
+  duration_ms: 0.136977
+  type: 'test'
+  ...
+# Subtest: expression -2^2
+ok 4 - expression -2^2
+  ---
+  duration_ms: 0.177729
+  type: 'test'
+  ...
+# Subtest: expression (-2)^2
+ok 5 - expression (-2)^2
+  ---
+  duration_ms: 0.090547
+  type: 'test'
+  ...
+# Subtest: expression 2^-3
+ok 6 - expression 2^-3
+  ---
+  duration_ms: 0.095585
+  type: 'test'
+  ...
+# Subtest: expression --2
+ok 7 - expression --2
+  ---
+  duration_ms: 0.067532
+  type: 'test'
+  ...
+# Subtest: expression 2(3+4)
+ok 8 - expression 2(3+4)
+  ---
+  duration_ms: 0.067613
+  type: 'test'
+  ...
+# Subtest: expression (2+3)(4+5)
+ok 9 - expression (2+3)(4+5)
+  ---
+  duration_ms: 0.11929
+  type: 'test'
+  ...
+# Subtest: expression 2pi
+ok 10 - expression 2pi
+  ---
+  duration_ms: 0.236567
+  type: 'test'
+  ...
+# Subtest: expression 2π + 3
+ok 11 - expression 2π + 3
+  ---
+  duration_ms: 0.162546
+  type: 'test'
+  ...
+# Subtest: expression 2/3pi
+ok 12 - expression 2/3pi
+  ---
+  duration_ms: 0.088164
+  type: 'test'
+  ...
+# Subtest: expression 1e3+2.5e-2
+ok 13 - expression 1e3+2.5e-2
+  ---
+  duration_ms: 0.087812
+  type: 'test'
+  ...
+# Subtest: expression 6.02e23/1e23
+ok 14 - expression 6.02e23/1e23
+  ---
+  duration_ms: 0.060621
+  type: 'test'
+  ...
+# Subtest: expression 3²+2³
+ok 15 - expression 3²+2³
+  ---
+  duration_ms: 0.04656
+  type: 'test'
+  ...
+# Subtest: expression 6×3÷2−4
+ok 16 - expression 6×3÷2−4
+  ---
+  duration_ms: 0.102936
+  type: 'test'
+  ...
+# Subtest: expression sin(30)
+ok 17 - expression sin(30)
+  ---
+  duration_ms: 0.413385
+  type: 'test'
+  ...
+# Subtest: expression cos(60)
+ok 18 - expression cos(60)
+  ---
+  duration_ms: 0.149526
+  type: 'test'
+  ...
+# Subtest: expression tan(45)
+ok 19 - expression tan(45)
+  ---
+  duration_ms: 0.107863
+  type: 'test'
+  ...
+# Subtest: expression asin(0.5)
+ok 20 - expression asin(0.5)
+  ---
+  duration_ms: 0.150908
+  type: 'test'
+  ...
+# Subtest: expression acos(0.5)
+ok 21 - expression acos(0.5)
+  ---
+  duration_ms: 0.064407
+  type: 'test'
+  ...
+# Subtest: expression atan(1)
+ok 22 - expression atan(1)
+  ---
+  duration_ms: 0.049014
+  type: 'test'
+  ...
+# Subtest: expression atan2(1,-1)
+ok 23 - expression atan2(1,-1)
+  ---
+  duration_ms: 0.058158
+  type: 'test'
+  ...
+# Subtest: expression sinh(0)
+ok 24 - expression sinh(0)
+  ---
+  duration_ms: 0.15868
+  type: 'test'
+  ...
+# Subtest: expression cosh(0)
+ok 25 - expression cosh(0)
+  ---
+  duration_ms: 0.128163
+  type: 'test'
+  ...
+# Subtest: expression tanh(0)
+ok 26 - expression tanh(0)
+  ---
+  duration_ms: 0.06613
+  type: 'test'
+  ...
+# Subtest: expression asinh(0)
+ok 27 - expression asinh(0)
+  ---
+  duration_ms: 0.118939
+  type: 'test'
+  ...
+# Subtest: expression acosh(1)
+ok 28 - expression acosh(1)
+  ---
+  duration_ms: 0.051678
+  type: 'test'
+  ...
+# Subtest: expression atanh(0)
+ok 29 - expression atanh(0)
+  ---
+  duration_ms: 0.038628
+  type: 'test'
+  ...
+# Subtest: expression sqrt(81)
+ok 30 - expression sqrt(81)
+  ---
+  duration_ms: 0.036485
+  type: 'test'
+  ...
+# Subtest: expression cbrt(-27)
+ok 31 - expression cbrt(-27)
+  ---
+  duration_ms: 0.035193
+  type: 'test'
+  ...
+# Subtest: expression root(32,5)
+ok 32 - expression root(32,5)
+  ---
+  duration_ms: 0.074413
+  type: 'test'
+  ...
+# Subtest: expression root(-32,5)
+ok 33 - expression root(-32,5)
+  ---
+  duration_ms: 0.056596
+  type: 'test'
+  ...
+# Subtest: expression root(-8,-3)
+ok 34 - expression root(-8,-3)
+  ---
+  duration_ms: 0.041753
+  type: 'test'
+  ...
+# Subtest: expression ln(e)
+ok 35 - expression ln(e)
+  ---
+  duration_ms: 0.078428
+  type: 'test'
+  ...
+# Subtest: expression log(1000)
+ok 36 - expression log(1000)
+  ---
+  duration_ms: 0.061904
+  type: 'test'
+  ...
+# Subtest: expression log(81,3)
+ok 37 - expression log(81,3)
+  ---
+  duration_ms: 0.040672
+  type: 'test'
+  ...
+# Subtest: expression log2(1024)
+ok 38 - expression log2(1024)
+  ---
+  duration_ms: 0.034813
+  type: 'test'
+  ...
+# Subtest: expression log10(100)
+ok 39 - expression log10(100)
+  ---
+  duration_ms: 0.035815
+  type: 'test'
+  ...
+# Subtest: expression exp(0)
+ok 40 - expression exp(0)
+  ---
+  duration_ms: 0.03316
+  type: 'test'
+  ...
+# Subtest: expression pow(3,4)
+ok 41 - expression pow(3,4)
+  ---
+  duration_ms: 0.034913
+  type: 'test'
+  ...
+# Subtest: expression abs(-3)
+ok 42 - expression abs(-3)
+  ---
+  duration_ms: 0.032149
+  type: 'test'
+  ...
+# Subtest: expression floor(-1.3)
+ok 43 - expression floor(-1.3)
+  ---
+  duration_ms: 0.034162
+  type: 'test'
+  ...
+# Subtest: expression ceil(-1.3)
+ok 44 - expression ceil(-1.3)
+  ---
+  duration_ms: 0.038528
+  type: 'test'
+  ...
+# Subtest: expression trunc(-1.3)
+ok 45 - expression trunc(-1.3)
+  ---
+  duration_ms: 0.031017
+  type: 'test'
+  ...
+# Subtest: expression round(3.14159,3)
+ok 46 - expression round(3.14159,3)
+  ---
+  duration_ms: 0.062114
+  type: 'test'
+  ...
+# Subtest: expression round(1234,-2)
+ok 47 - expression round(1234,-2)
+  ---
+  duration_ms: 0.044588
+  type: 'test'
+  ...
+# Subtest: expression sign(-45)
+ok 48 - expression sign(-45)
+  ---
+  duration_ms: 0.076676
+  type: 'test'
+  ...
+# Subtest: expression 5!
+ok 49 - expression 5!
+  ---
+  duration_ms: 0.098499
+  type: 'test'
+  ...
+# Subtest: expression 0!
+ok 50 - expression 0!
+  ---
+  duration_ms: 0.081454
+  type: 'test'
+  ...
+# Subtest: expression 3!!
+ok 51 - expression 3!!
+  ---
+  duration_ms: 0.038137
+  type: 'test'
+  ...
+# Subtest: expression fact(6)
+ok 52 - expression fact(6)
+  ---
+  duration_ms: 0.041103
+  type: 'test'
+  ...
+# Subtest: expression factorial(7)
+ok 53 - expression factorial(7)
+  ---
+  duration_ms: 0.036575
+  type: 'test'
+  ...
+# Subtest: expression ncr(10,3)
+ok 54 - expression ncr(10,3)
+  ---
+  duration_ms: 0.131108
+  type: 'test'
+  ...
+# Subtest: expression npr(10,3)
+ok 55 - expression npr(10,3)
+  ---
+  duration_ms: 0.071829
+  type: 'test'
+  ...
+# Subtest: expression gcd(24,36)
+ok 56 - expression gcd(24,36)
+  ---
+  duration_ms: 0.108914
+  type: 'test'
+  ...
+# Subtest: expression lcm(6,8)
+ok 57 - expression lcm(6,8)
+  ---
+  duration_ms: 0.0595
+  type: 'test'
+  ...
+# Subtest: expression mod(-7,3)
+ok 58 - expression mod(-7,3)
+  ---
+  duration_ms: 0.048834
+  type: 'test'
+  ...
+# Subtest: expression min(4,-2,7)
+ok 59 - expression min(4,-2,7)
+  ---
+  duration_ms: 0.038948
+  type: 'test'
+  ...
+# Subtest: expression max(4,-2,7)
+ok 60 - expression max(4,-2,7)
+  ---
+  duration_ms: 0.034823
+  type: 'test'
+  ...
+# Subtest: expression sum(1,2,3,4)
+ok 61 - expression sum(1,2,3,4)
+  ---
+  duration_ms: 0.107743
+  type: 'test'
+  ...
+# Subtest: expression mean(2,4,6)
+ok 62 - expression mean(2,4,6)
+  ---
+  duration_ms: 0.341547
+  type: 'test'
+  ...
+# Subtest: expression median(2,9,7)
+ok 63 - expression median(2,9,7)
+  ---
+  duration_ms: 0.137328
+  type: 'test'
+  ...
+# Subtest: expression stdev(1,2,3)
+ok 64 - expression stdev(1,2,3)
+  ---
+  duration_ms: 0.073581
+  type: 'test'
+  ...
+# Subtest: expression stdevp(2,4,4,4,5,5,7,9)
+ok 65 - expression stdevp(2,4,4,4,5,5,7,9)
+  ---
+  duration_ms: 0.080342
+  type: 'test'
+  ...
+# Subtest: expression hypot(3,4)
+ok 66 - expression hypot(3,4)
+  ---
+  duration_ms: 0.040662
+  type: 'test'
+  ...
+# Subtest: expression 100+20%
+ok 67 - expression 100+20%
+  ---
+  duration_ms: 0.032499
+  type: 'test'
+  ...
+# Subtest: RAD and GRAD use the selected unit for trig and inverse trig
+ok 68 - RAD and GRAD use the selected unit for trig and inverse trig
+  ---
+  duration_ms: 0.189937
+  type: 'test'
+  ...
+# Subtest: exact quadrant angles produce mathematical zero rather than floating residue
+ok 69 - exact quadrant angles produce mathematical zero rather than floating residue
+  ---
+  duration_ms: 0.230448
+  type: 'test'
+  ...
+# Subtest: answer, memory and table variable accept only finite own numeric values
+ok 70 - answer, memory and table variable accept only finite own numeric values
+  ---
+  duration_ms: 0.384302
+  type: 'test'
+  ...
+# Subtest: reject invalid ""
+ok 71 - reject invalid ""
+  ---
+  duration_ms: 0.292502
+  type: 'test'
+  ...
+# Subtest: reject invalid "2 3"
+ok 72 - reject invalid "2 3"
+  ---
+  duration_ms: 0.097037
+  type: 'test'
+  ...
+# Subtest: reject invalid "1..2"
+ok 73 - reject invalid "1..2"
+  ---
+  duration_ms: 0.04638
+  type: 'test'
+  ...
+# Subtest: reject invalid "1e999"
+ok 74 - reject invalid "1e999"
+  ---
+  duration_ms: 0.040832
+  type: 'test'
+  ...
+# Subtest: reject invalid "2+"
+ok 75 - reject invalid "2+"
+  ---
+  duration_ms: 0.040671
+  type: 'test'
+  ...
+# Subtest: reject invalid "sin 3"
+ok 76 - reject invalid "sin 3"
+  ---
+  duration_ms: 0.071448
+  type: 'test'
+  ...
+# Subtest: reject invalid "sin()"
+ok 77 - reject invalid "sin()"
+  ---
+  duration_ms: 0.05276
+  type: 'test'
+  ...
+# Subtest: reject invalid "sin(2,3)"
+ok 78 - reject invalid "sin(2,3)"
+  ---
+  duration_ms: 0.082845
+  type: 'test'
+  ...
+# Subtest: reject invalid "root(4)"
+ok 79 - reject invalid "root(4)"
+  ---
+  duration_ms: 0.04623
+  type: 'test'
+  ...
+# Subtest: reject invalid "log(8,1)"
+ok 80 - reject invalid "log(8,1)"
+  ---
+  duration_ms: 0.047952
+  type: 'test'
+  ...
+# Subtest: reject invalid "log(-1)"
+ok 81 - reject invalid "log(-1)"
+  ---
+  duration_ms: 0.050356
+  type: 'test'
+  ...
+# Subtest: reject invalid "sqrt(-1)"
+ok 82 - reject invalid "sqrt(-1)"
+  ---
+  duration_ms: 0.048383
+  type: 'test'
+  ...
+# Subtest: reject invalid "root(-8,2)"
+ok 83 - reject invalid "root(-8,2)"
+  ---
+  duration_ms: 0.084488
+  type: 'test'
+  ...
+# Subtest: reject invalid "tan(90)"
+ok 84 - reject invalid "tan(90)"
+  ---
+  duration_ms: 0.04595
+  type: 'test'
+  ...
+# Subtest: reject invalid "asin(2)"
+ok 85 - reject invalid "asin(2)"
+  ---
+  duration_ms: 0.071758
+  type: 'test'
+  ...
+# Subtest: reject invalid "atanh(1)"
+ok 86 - reject invalid "atanh(1)"
+  ---
+  duration_ms: 0.063686
+  type: 'test'
+  ...
+# Subtest: reject invalid "atan2(0,0)"
+ok 87 - reject invalid "atan2(0,0)"
+  ---
+  duration_ms: 0.043326
+  type: 'test'
+  ...
+# Subtest: reject invalid "1/0"
+ok 88 - reject invalid "1/0"
+  ---
+  duration_ms: 0.03962
+  type: 'test'
+  ...
+# Subtest: reject invalid "mod(2,0)"
+ok 89 - reject invalid "mod(2,0)"
+  ---
+  duration_ms: 0.043566
+  type: 'test'
+  ...
+# Subtest: reject invalid "171!"
+ok 90 - reject invalid "171!"
+  ---
+  duration_ms: 0.033741
+  type: 'test'
+  ...
+# Subtest: reject invalid "(-1)!"
+ok 91 - reject invalid "(-1)!"
+  ---
+  duration_ms: 0.034182
+  type: 'test'
+  ...
+# Subtest: reject invalid "1.5!"
+ok 92 - reject invalid "1.5!"
+  ---
+  duration_ms: 0.031057
+  type: 'test'
+  ...
+# Subtest: reject invalid "ncr(3,4)"
+ok 93 - reject invalid "ncr(3,4)"
+  ---
+  duration_ms: 0.047101
+  type: 'test'
+  ...
+# Subtest: reject invalid "npr(4,-1)"
+ok 94 - reject invalid "npr(4,-1)"
+  ---
+  duration_ms: 0.089836
+  type: 'test'
+  ...
+# Subtest: reject invalid "ncr(10001,2)"
+ok 95 - reject invalid "ncr(10001,2)"
+  ---
+  duration_ms: 0.095845
+  type: 'test'
+  ...
+# Subtest: reject invalid "(2+3"
+ok 96 - reject invalid "(2+3"
+  ---
+  duration_ms: 0.052779
+  type: 'test'
+  ...
+# Subtest: reject invalid "2+3)"
+ok 97 - reject invalid "2+3)"
+  ---
+  duration_ms: 0.041472
+  type: 'test'
+  ...
+# Subtest: reject invalid "sin(30))"
+ok 98 - reject invalid "sin(30))"
+  ---
+  duration_ms: 0.068513
+  type: 'test'
+  ...
+# Subtest: reject invalid "round(2,100)"
+ok 99 - reject invalid "round(2,100)"
+  ---
+  duration_ms: 0.15189
+  type: 'test'
+  ...
+# Subtest: reject invalid "gcd(2.5,3)"
+ok 100 - reject invalid "gcd(2.5,3)"
+  ---
+  duration_ms: 0.075594
+  type: 'test'
+  ...
+# Subtest: reject executable or non-math input alert(1)
+ok 101 - reject executable or non-math input alert(1)
+  ---
+  duration_ms: 0.288867
+  type: 'test'
+  ...
+# Subtest: reject executable or non-math input globalThis
+ok 102 - reject executable or non-math input globalThis
+  ---
+  duration_ms: 0.128224
+  type: 'test'
+  ...
+# Subtest: reject executable or non-math input window.location
+ok 103 - reject executable or non-math input window.location
+  ---
+  duration_ms: 0.057808
+  type: 'test'
+  ...
+# Subtest: reject executable or non-math input document.cookie
+ok 104 - reject executable or non-math input document.cookie
+  ---
+  duration_ms: 0.058308
+  type: 'test'
+  ...
+# Subtest: reject executable or non-math input constructor(1)
+ok 105 - reject executable or non-math input constructor(1)
+  ---
+  duration_ms: 0.050566
+  type: 'test'
+  ...
+# Subtest: reject executable or non-math input __proto__
+ok 106 - reject executable or non-math input __proto__
+  ---
+  duration_ms: 0.200112
+  type: 'test'
+  ...
+# Subtest: reject executable or non-math input sin.constructor(1)
+ok 107 - reject executable or non-math input sin.constructor(1)
+  ---
+  duration_ms: 0.026189
+  type: 'test'
+  ...
+# Subtest: reject executable or non-math input ans.constructor
+ok 108 - reject executable or non-math input ans.constructor
+  ---
+  duration_ms: 0.059851
+  type: 'test'
+  ...
+# Subtest: reject executable or non-math input x=2
+ok 109 - reject executable or non-math input x=2
+  ---
+  duration_ms: 0.038528
+  type: 'test'
+  ...
+# Subtest: reject executable or non-math input [1,2]
+ok 110 - reject executable or non-math input [1,2]
+  ---
+  duration_ms: 0.025629
+  type: 'test'
+  ...
+# Subtest: reject executable or non-math input ({x:1})
+ok 111 - reject executable or non-math input ({x:1})
+  ---
+  duration_ms: 0.037918
+  type: 'test'
+  ...
+# Subtest: reject executable or non-math input "text"
+ok 112 - reject executable or non-math input "text"
+  ---
+  duration_ms: 0.05273
+  type: 'test'
+  ...
+# Subtest: reject executable or non-math input 1;2
+ok 113 - reject executable or non-math input 1;2
+  ---
+  duration_ms: 0.041002
+  type: 'test'
+  ...
+# Subtest: reject executable or non-math input import(1)
+ok 114 - reject executable or non-math input import(1)
+  ---
+  duration_ms: 0.090317
+  type: 'test'
+  ...
+# Subtest: reject executable or non-math input fetch(1)
+ok 115 - reject executable or non-math input fetch(1)
+  ---
+  duration_ms: 0.046781
+  type: 'test'
+  ...
+# Subtest: reject executable or non-math input eval(1)
+ok 116 - reject executable or non-math input eval(1)
+  ---
+  duration_ms: 0.03995
+  type: 'test'
+  ...
+# Subtest: reject executable or non-math input Infinity
+ok 117 - reject executable or non-math input Infinity
+  ---
+  duration_ms: 0.035714
+  type: 'test'
+  ...
+# Subtest: reject executable or non-math input NaN
+ok 118 - reject executable or non-math input NaN
+  ---
+  duration_ms: 0.035945
+  type: 'test'
+  ...
+# Subtest: reject executable or non-math input process.exit(1)
+ok 119 - reject executable or non-math input process.exit(1)
+  ---
+  duration_ms: 0.035904
+  type: 'test'
+  ...
+# Subtest: reject executable or non-math input 2/*test*/3
+ok 120 - reject executable or non-math input 2/*test*/3
+  ---
+  duration_ms: 0.043425
+  type: 'test'
+  ...
+# Subtest: bounded nesting, input and arguments fail cleanly
+ok 121 - bounded nesting, input and arguments fail cleanly
+  ---
+  duration_ms: 0.950407
+  type: 'test'
+  ...
+# Subtest: independent combinatorial identities
+ok 122 - independent combinatorial identities
+  ---
+  duration_ms: 0.175966
+  type: 'test'
+  ...
+# Subtest: formatted notation handles subnormal and large finite values
+ok 123 - formatted notation handles subnormal and large finite values
+  ---
+  duration_ms: 0.480577
+  type: 'test'
+  ...
+# Subtest: fraction suggestion gives common fractions with explicit approximation flag
+ok 124 - fraction suggestion gives common fractions with explicit approximation flag
+  ---
+  duration_ms: 0.817306
+  type: 'test'
+  ...
+# Subtest: statistics match an independent standard dataset
+ok 125 - statistics match an independent standard dataset
+  ---
+  duration_ms: 0.155736
+  type: 'test'
+  ...
+# Subtest: statistics handle singletons and reject malformed datasets
+ok 126 - statistics handle singletons and reject malformed datasets
+  ---
+  duration_ms: 0.453605
+  type: 'test'
+  ...
+# Subtest: quadratic roots are stable across real, complex, repeated and linear cases
+ok 127 - quadratic roots are stable across real, complex, repeated and linear cases
+  ---
+  duration_ms: 0.247585
+  type: 'test'
+  ...
+# Subtest: function table includes endpoints and isolates undefined rows
+ok 128 - function table includes endpoints and isolates undefined rows
+  ---
+  duration_ms: 0.421608
+  type: 'test'
+  ...
+# Subtest: known 3 × 3 inverse, determinant and transpose
+ok 129 - known 3 × 3 inverse, determinant and transpose
+  ---
+  duration_ms: 0.541319
+  type: 'test'
+  ...
+# Subtest: matrix rejects unstable inversion and detects rank
+ok 130 - matrix rejects unstable inversion and detects rank
+  ---
+  duration_ms: 0.282007
+  type: 'test'
+  ...
+# Subtest: equal and weighted expenses settle exactly in cents
+ok 131 - equal and weighted expenses settle exactly in cents
+  ---
+  duration_ms: 0.347065
+  type: 'test'
+  ...
+# Subtest: expense allocations preserve every cent over varied sizes
+ok 132 - expense allocations preserve every cent over varied sizes
+  ---
+  duration_ms: 6.453328
+  type: 'test'
+  ...
+# Subtest: public tool exports integrate upgraded engines
+ok 133 - public tool exports integrate upgraded engines
+  ---
+  duration_ms: 28.394544
+  type: 'test'
+  ...
+# Subtest: scientific route renders real controls, cleanly escaped
+ok 134 - scientific route renders real controls, cleanly escaped
+  ---
+  duration_ms: 1.331033
+  type: 'test'
+  ...
+# Subtest: numerical engine has no dynamic execution, network or DOM access
+ok 135 - numerical engine has no dynamic execution, network or DOM access
+  ---
+  duration_ms: 29.51669
+  type: 'test'
+  ...
+# Subtest: crop bounds follow source coordinates and chosen centre
+ok 136 - crop bounds follow source coordinates and chosen centre
+  ---
+  duration_ms: 0.572706
+  type: 'test'
+  ...
+# Subtest: crop ratios and ranges never extend beyond the original image
+ok 137 - crop ratios and ranges never extend beyond the original image
+  ---
+  duration_ms: 0.596221
+  type: 'test'
+  ...
+# Subtest: crop bounds reject malformed settings
+ok 138 - crop bounds reject malformed settings
+  ---
+  duration_ms: 0.273824
+  type: 'test'
+  ...
+# Subtest: placement IDs are unique and settings map both desktop and mobile positions
+ok 139 - placement IDs are unique and settings map both desktop and mobile positions
+  ---
+  duration_ms: 9.951066
+  type: 'test'
+  ...
+# Subtest: ad URLs permit HTTPS and only the supported internal destination routes
+ok 140 - ad URLs permit HTTPS and only the supported internal destination routes
+  ---
+  duration_ms: 2.566641
+  type: 'test'
+  ...
+# Subtest: ad text, numbers, colours, source and unknown IDs are bounded
+ok 141 - ad text, numbers, colours, source and unknown IDs are bounded
+  ---
+  duration_ms: 7.819804
+  type: 'test'
+  ...
+# Subtest: Google inventory never enters rotating creative output, including permitted standalone slots
+ok 142 - Google inventory never enters rotating creative output, including permitted standalone slots
+  ---
+  duration_ms: 8.147209
+  type: 'test'
+  ...
+# Subtest: playlists contain no more than six usable creatives and inherit the parent source
+ok 143 - playlists contain no more than six usable creatives and inherit the parent source
+  ---
+  duration_ms: 6.604326
+  type: 'test'
+  ...
+# Subtest: disabled master, disabled placement, empty source and incomplete primary collapse eligibility
+ok 144 - disabled master, disabled placement, empty source and incomplete primary collapse eligibility
+  ---
+  duration_ms: 12.828797
+  type: 'test'
+  ...
+# Subtest: schedules apply inclusive starts, exclusive ends and reject malformed or inverted intervals
+ok 145 - schedules apply inclusive starts, exclusive ends and reject malformed or inverted intervals
+  ---
+  duration_ms: 10.134894
+  type: 'test'
+  ...
+# Subtest: unknown campus values disable placement instead of widening its audience
+ok 146 - unknown campus values disable placement instead of widening its audience
+  ---
+  duration_ms: 8.225367
+  type: 'test'
+  ...
+# Subtest: production public-slot guard honours home campus, premium browsing campus and private views
+ok 147 - production public-slot guard honours home campus, premium browsing campus and private views
+  ---
+  duration_ms: 27.100507
+  type: 'test'
+  ...
+# Subtest: production markup has no visible ad box for disabled or missing placements
+ok 148 - production markup has no visible ad box for disabled or missing placements
+  ---
+  duration_ms: 8.638066
+  type: 'test'
+  ...
+# Subtest: returned editable configuration is isolated from the internal cache, including creatives
+ok 149 - returned editable configuration is isolated from the internal cache, including creatives
+  ---
+  duration_ms: 3.335143
+  type: 'test'
+  ...
+# Subtest: returned public slot cannot mutate cached creatives or source policy by reference
+ok 150 - returned public slot cannot mutate cached creatives or source policy by reference
+  ---
+  duration_ms: 3.602156
+  type: 'test'
+  ...
+# Subtest: raster image sanitizer permits a small genuine PNG and rejects scripts, remote URLs and bad encodings
+ok 151 - raster image sanitizer permits a small genuine PNG and rejects scripts, remote URLs and bad encodings
+  ---
+  duration_ms: 2.759042
+  type: 'test'
+  ...
+# Subtest: signature-only truncated image payloads are rejected rather than producing broken creatives
+ok 152 - signature-only truncated image payloads are rejected rather than producing broken creatives
+  ---
+  duration_ms: 0.898408
+  type: 'test'
+  ...
+# Subtest: measurement does not write anything without analytics consent
+ok 153 - measurement does not write anything without analytics consent
+  ---
+  duration_ms: 0.982566
+  type: 'test'
+  ...
+# Subtest: visible views count once per page visit, clicks are separate and revisits may count again
+ok 154 - visible views count once per page visit, clicks are separate and revisits may count again
+  ---
+  duration_ms: 0.845078
+  type: 'test'
+  ...
+# Subtest: different slots and creatives have independent deduplication, and invalid events are ignored
+ok 155 - different slots and creatives have independent deduplication, and invalid events are ignored
+  ---
+  duration_ms: 2.301991
+  type: 'test'
+  ...
+# Subtest: corrupt or malformed metric rows never throw or poison counters
+ok 156 - corrupt or malformed metric rows never throw or poison counters
+  ---
+  duration_ms: 0.888233
+  type: 'test'
+  ...
+# Subtest: local metric storage stays bounded and can be explicitly cleared
+ok 157 - local metric storage stays bounded and can be explicitly cleared
+  ---
+  duration_ms: 982.227224
+  type: 'test'
+  ...
+# Subtest: rotator requires half visible for one uninterrupted second before recording a view
+ok 158 - rotator requires half visible for one uninterrupted second before recording a view
+  ---
+  duration_ms: 1.944631
+  type: 'test'
+  ...
+# Subtest: rotator moves vertically selected state and keeps hidden slides unfocusable
+ok 159 - rotator moves vertically selected state and keeps hidden slides unfocusable
+  ---
+  duration_ms: 1.15729
+  type: 'test'
+  ...
+# Subtest: hover, manual pause, reduced motion, hidden document and overlays suspend automatic rotation
+ok 160 - hover, manual pause, reduced motion, hidden document and overlays suspend automatic rotation
+  ---
+  duration_ms: 1.174536
+  type: 'test'
+  ...
+# Subtest: manual arrows still work in reduced-motion mode and clicks do not become views
+ok 161 - manual arrows still work in reduced-motion mode and clicks do not become views
+  ---
+  duration_ms: 1.076157
+  type: 'test'
+  ...
+# Subtest: unmount removes timers/listeners/observer and cannot record a later view
+ok 162 - unmount removes timers/listeners/observer and cannot record a later view
+  ---
+  duration_ms: 0.923987
+  type: 'test'
+  ...
+# Subtest: catalog preserves all six originals and adds eight playable IDs
+ok 163 - catalog preserves all six originals and adds eight playable IDs
+  ---
+  duration_ms: 61.834116
+  type: 'test'
+  ...
+# Subtest: 2048 merges once per move and preserves lines with no pair
+ok 164 - 2048 merges once per move and preserves lines with no pair
+  ---
+  duration_ms: 0.917758
+  type: 'test'
+  ...
+# Subtest: original Tic Tac Toe and Connect Four win detection
+ok 165 - original Tic Tac Toe and Connect Four win detection
+  ---
+  duration_ms: 1.11117
+  type: 'test'
+  ...
+# Subtest: Sudoku generates valid unique puzzles at several deterministic seeds
+ok 166 - Sudoku generates valid unique puzzles at several deterministic seeds
+  ---
+  duration_ms: 34.471482
+  type: 'test'
+  ...
+# Subtest: Sudoku notes, fixed clues, conflict detection and full completion
+ok 167 - Sudoku notes, fixed clues, conflict detection and full completion
+  ---
+  duration_ms: 15.759038
+  type: 'test'
+  ...
+# Subtest: Sudoku candidates exclude row, column and box, and pause blocks entry
+ok 168 - Sudoku candidates exclude row, column and box, and pause blocks entry
+  ---
+  duration_ms: 17.326037
+  type: 'test'
+  ...
+# Subtest: Minesweeper first square and neighbours are safe with exact mine count
+ok 169 - Minesweeper first square and neighbours are safe with exact mine count
+  ---
+  duration_ms: 3.933277
+  type: 'test'
+  ...
+# Subtest: Minesweeper flood fill wins by revealing safe squares, not by flags
+ok 170 - Minesweeper flood fill wins by revealing safe squares, not by flags
+  ---
+  duration_ms: 0.339052
+  type: 'test'
+  ...
+# Subtest: Minesweeper flags protect cells, cap counts, and mines end the game
+ok 171 - Minesweeper flags protect cells, cap counts, and mines end the game
+  ---
+  duration_ms: 0.331121
+  type: 'test'
+  ...
+# Subtest: Minesweeper chording with an incorrect flag can lose; mismatched flag counts do not open cells
+ok 172 - Minesweeper chording with an incorrect flag can lose; mismatched flag counts do not open cells
+  ---
+  duration_ms: 0.339303
+  type: 'test'
+  ...
+# Subtest: Word Search places every listed word and supports reverse endpoint selection
+ok 173 - Word Search places every listed word and supports reverse endpoint selection
+  ---
+  duration_ms: 73.599685
+  type: 'test'
+  ...
+# Subtest: Word Search rejects bent paths, repeated words and out-of-bounds endpoints
+ok 174 - Word Search rejects bent paths, repeated words and out-of-bounds endpoints
+  ---
+  duration_ms: 1.119383
+  type: 'test'
+  ...
+# Subtest: Sliding Puzzle shuffles are solvable and never already solved
+ok 175 - Sliding Puzzle shuffles are solvable and never already solved
+  ---
+  duration_ms: 10.513767
+  type: 'test'
+  ...
+# Subtest: Sliding Puzzle permits adjacent tiles and detects victory
+ok 176 - Sliding Puzzle permits adjacent tiles and detects victory
+  ---
+  duration_ms: 0.589962
+  type: 'test'
+  ...
+# Subtest: Dots & Boxes closes a box and retains the scoring player turn
+ok 177 - Dots & Boxes closes a box and retains the scoring player turn
+  ---
+  duration_ms: 0.433555
+  type: 'test'
+  ...
+# Subtest: Dots & Boxes a shared edge can claim two boxes and the full board ends
+ok 178 - Dots & Boxes a shared edge can claim two boxes and the full board ends
+  ---
+  duration_ms: 0.263258
+  type: 'test'
+  ...
+# Subtest: Reversi opening moves are legal, flips are correct and invalid moves do nothing
+ok 179 - Reversi opening moves are legal, flips are correct and invalid moves do nothing
+  ---
+  duration_ms: 0.995215
+  type: 'test'
+  ...
+# Subtest: Reversi flips all bracketed directions without jumping own discs
+ok 180 - Reversi flips all bracketed directions without jumping own discs
+  ---
+  duration_ms: 1.253436
+  type: 'test'
+  ...
+# Subtest: Reversi random legal games handle pass and finish with a valid score
+ok 181 - Reversi random legal games handle pass and finish with a valid score
+  ---
+  duration_ms: 22.211385
+  type: 'test'
+  ...
+# Subtest: Sequence refuses watch-phase input, accepts correct patterns and rejects the wrong pad
+ok 182 - Sequence refuses watch-phase input, accepts correct patterns and rejects the wrong pad
+  ---
+  duration_ms: 0.504563
+  type: 'test'
+  ...
+# Subtest: Mancala normal sowing gives an extra turn on own store and conserves 48 seeds
+ok 183 - Mancala normal sowing gives an extra turn on own store and conserves 48 seeds
+  ---
+  duration_ms: 0.299453
+  type: 'test'
+  ...
+# Subtest: Mancala captures an opposite pit and sweeps a terminal row
+ok 184 - Mancala captures an opposite pit and sweeps a terminal row
+  ---
+  duration_ms: 0.196517
+  type: 'test'
+  ...
+# Subtest: Mancala skips the other store, handles both players and preserves seeds throughout play
+ok 185 - Mancala skips the other store, handles both players and preserves seeds throughout play
+  ---
+  duration_ms: 2.395802
+  type: 'test'
+  ...
+# Subtest: Every new game produces usable semantic markup without media or external dependencies
+ok 186 - Every new game produces usable semantic markup without media or external dependencies
+  ---
+  duration_ms: 8.364657
+  type: 'test'
+  ...
+# Subtest: college detection uses exact supported email domains, not suffix lookalikes
+ok 187 - college detection uses exact supported email domains, not suffix lookalikes
+  ---
+  duration_ms: 1.973664
+  type: 'test'
+  ...
+# Subtest: local review sessions expire exactly at the TTL and clear malformed storage
+ok 188 - local review sessions expire exactly at the TTL and clear malformed storage
+  ---
+  duration_ms: 0.938429
+  type: 'test'
+  ...
+# Subtest: session creation rejects malformed roles/profiles and sign-out removes its session
+ok 189 - session creation rejects malformed roles/profiles and sign-out removes its session
+  ---
+  duration_ms: 0.53585
+  type: 'test'
+  ...
+# Subtest: route gates reject workspace crossovers, private notes and forged route strings
+ok 190 - route gates reject workspace crossovers, private notes and forged route strings
+  ---
+  duration_ms: 0.555851
+  type: 'test'
+  ...
+# Subtest: post-login destinations cannot escape the site or escalate the chosen role
+ok 191 - post-login destinations cannot escape the site or escalate the chosen role
+  ---
+  duration_ms: 0.241285
+  type: 'test'
+  ...
+# Subtest: personal storage uses account namespaces and does not fall through to an unclaimed legacy account
+ok 192 - personal storage uses account namespaces and does not fall through to an unclaimed legacy account
+  ---
+  duration_ms: 0.494178
+  type: 'test'
+  ...
+# Subtest: external destinations reject unsafe protocols, credentials and control characters
+ok 193 - external destinations reject unsafe protocols, credentials and control characters
+  ---
+  duration_ms: 0.565114
+  type: 'test'
+  ...
+# Subtest: notification deep links are internal and constrained to known route prefixes
+ok 194 - notification deep links are internal and constrained to known route prefixes
+  ---
+  duration_ms: 0.284861
+  type: 'test'
+  ...
+# Subtest: workspace editing intersects role, page, campus and explicitly assigned actions
+ok 195 - workspace editing intersects role, page, campus and explicitly assigned actions
+  ---
+  duration_ms: 2.700083
+  type: 'test'
+  ...
+# Subtest: team grants cannot create role capabilities or permit an empty page assignment
+ok 196 - team grants cannot create role capabilities or permit an empty page assignment
+  ---
+  duration_ms: 4.214172
+  type: 'test'
+  ...
+# Subtest: vendor mutations cannot change another vendor campaign or approve a campaign
+ok 197 - vendor mutations cannot change another vendor campaign or approve a campaign
+  ---
+  duration_ms: 1.386636
+  type: 'test'
+  ...
+# Subtest: placement authorization rejects unknown slots and non-advertising account roles
+ok 198 - placement authorization rejects unknown slots and non-advertising account roles
+  ---
+  duration_ms: 4.671564
+  type: 'test'
+  ...
+# Subtest: placement mutation permissions intersect page, campus and each explicit action
+ok 199 - placement mutation permissions intersect page, campus and each explicit action
+  ---
+  duration_ms: 3.001048
+  type: 'test'
+  ...
+# Subtest: individual game/tool ad placements inherit the assigned Play/Tools page permission
+ok 200 - individual game/tool ad placements inherit the assigned Play/Tools page permission
+  ---
+  duration_ms: 1.259655
+  type: 'test'
+  ...
+# Subtest: team Ad Studio exposes only assigned pages and cannot toggle global ad inventory
+ok 201 - team Ad Studio exposes only assigned pages and cannot toggle global ad inventory
+  ---
+  duration_ms: 15.151379
+  type: 'test'
+  ...
+# Subtest: campus-wide moderation records do not expose edit actions to a single-campus moderator
+ok 202 - campus-wide moderation records do not expose edit actions to a single-campus moderator
+  ---
+  duration_ms: 3.785835
+  type: 'test'
+  ...
+# Subtest: corrupt managed roles cannot resolve inherited object properties and break People
+ok 203 - corrupt managed roles cannot resolve inherited object properties and break People
+  ---
+  duration_ms: 5.510953
+  type: 'test'
+  ...
+# Subtest: malformed managed text and dates cannot crash content/audit rendering
+ok 204 - malformed managed text and dates cannot crash content/audit rendering
+  ---
+  duration_ms: 4.227632
+  type: 'test'
+  ...
+# Subtest: published content respects canonical publishing time and status, including legacy schedules
+ok 205 - published content respects canonical publishing time and status, including legacy schedules
+  ---
+  duration_ms: 10.644094
+  type: 'test'
+  ...
+# Subtest: published content limits audience, exact page targets, order and count
+ok 206 - published content limits audience, exact page targets, order and count
+  ---
+  duration_ms: 5.884227
+  type: 'test'
+  ...
+# Subtest: published managed text escapes HTML and rejects executable destination URLs
+ok 207 - published managed text escapes HTML and rejects executable destination URLs
+  ---
+  duration_ms: 2.345612
+  type: 'test'
+  ...
+# Subtest: creator catalogue only returns approved, current, campus-relevant HTTPS destinations
+ok 208 - creator catalogue only returns approved, current, campus-relevant HTTPS destinations
+  ---
+  duration_ms: 1.800893
+  type: 'test'
+  ...
+# Subtest: My space only asks for distinct ad placements on its overview
+ok 209 - My space only asks for distinct ad placements on its overview
+  ---
+  duration_ms: 5.267385
+  type: 'test'
+  ...
+# Subtest: malformed private draft and goal values cannot crash My space or execute markup
+ok 210 - malformed private draft and goal values cannot crash My space or execute markup
+  ---
+  duration_ms: 1.307697
+  type: 'test'
+  ...
+# Subtest: language options are the four requested modes with a stable fallback
+ok 211 - language options are the four requested modes with a stable fallback
+  ---
+  duration_ms: 0.199822
+  type: 'test'
+  ...
+# Subtest: translating an option without explicit value preserves its original submitted value
+ok 212 - translating an option without explicit value preserves its original submitted value
+  ---
+  duration_ms: 1.087775
+  type: 'test'
+  ...
+# Subtest: translation preserves explicit option values, placeholders and private text controls
+ok 213 - translation preserves explicit option values, placeholders and private text controls
+  ---
+  duration_ms: 0.421758
+  type: 'test'
+  ...
+# Subtest: every offline manifest entry exists and resolves inside dist
+ok 214 - every offline manifest entry exists and resolves inside dist
+  ---
+  duration_ms: 1.525026
+  type: 'test'
+  ...
+# Subtest: every relative JavaScript dependency is present and included in the offline pack
+ok 215 - every relative JavaScript dependency is present and included in the offline pack
+  ---
+  duration_ms: 5.127063
+  type: 'test'
+  ...
+# Subtest: published runtime contains no video/iframe embedding or external executable imports
+ok 216 - published runtime contains no video/iframe embedding or external executable imports
+  ---
+  duration_ms: 7.061632
+  type: 'test'
+  ...
+1..216
+# tests 216
+# suites 0
+# pass 216
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1361.090751

@@ -1,0 +1,21 @@
+/* Only approved destinations enter the public directory. */
+export const platformHome = Object.freeze({instagram:'https://www.instagram.com/',youtube:'https://www.youtube.com/',whatsapp:'https://www.whatsapp.com/'});
+export const platforms=['All','Instagram','YouTube','WhatsApp','Apps','Website'];
+export const topics=['All topics','Music','Learning','Lifestyle','Campus','Apps'];
+export const platformIcons={Instagram:'instagram',YouTube:'youtube',WhatsApp:'whatsapp',Apps:'tools',Website:'globe'};
+export const textValue=(v,max=280)=>typeof v==='string'?v.trim().slice(0,max):'';
+export function httpsURL(value){try{if(typeof value!=='string'||value.length>2000||/[\u0000-\u0020\u007f\\]/.test(value))return '';const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}}
+export function platformFor(url){try{const h=new URL(url).hostname.toLowerCase().replace(/^www\./,'');if(h==='instagram.com'||h.endsWith('.instagram.com'))return 'Instagram';if(h==='youtube.com'||h.endsWith('.youtube.com')||h==='youtu.be')return 'YouTube';if(h==='whatsapp.com'||h.endsWith('.whatsapp.com')||h==='wa.me')return 'WhatsApp';if(h==='play.google.com'||h==='apps.apple.com')return 'Apps';}catch{}return 'Website';}
+export function founderLinks(ctx){const v=ctx.read('founder-links',{}),raw=v&&typeof v==='object'&&!Array.isArray(v)?v:{};return Object.fromEntries(['instagram','whatsapp','youtube','course','apps'].map(k=>[k,httpsURL(raw[k])||'']));}
+function rows(ctx,key){const value=ctx.read(key,[]);return Array.isArray(value)?value.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)).slice(0,100):[];}
+function topicFor(value){value=textValue(value,40);const alias={Learn:'Learning',Create:'Lifestyle',Education:'Learning',Courses:'Learning',Business:'Lifestyle',Events:'Campus'};return topics.includes(value)&&value!=='All topics'?value:alias[value]||'Lifestyle';}
+function activeFor(ctx,x,now){const campus=textValue(x.campus,100),current=ctx.browseCampus||ctx.state?.campus;if(campus&&campus!=='All campuses'&&campus!=='All'&&current&&campus!==current)return false;const start=textValue(x.start,40),end=textValue(x.end,40),from=start?Date.parse(start):NaN,until=end?Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(end)?end+'T23:59:59.999':end):NaN;if((start&&!Number.isFinite(from))||(end&&!Number.isFinite(until)))return false;return(!Number.isFinite(from)||from<=now)&&(!Number.isFinite(until)||until>=now);}
+function normalize(x,prefix,now,ctx){const url=httpsURL(x.url),name=textValue(x.name||x.business||x.title,90),id=textValue(x.id,90).replace(/[^a-zA-Z0-9_-]/g,'');if(!url||!name||!id||!activeFor(ctx,x,now))return null;const topic=topicFor(x.category||x.topic||x.type);return{id:prefix+id,name,url,topic,platform:platformFor(url),description:textValue(x.note||x.message||x.description,230),language:textValue(x.language,32),paid:x.paid===true||x.source==='direct'||x.source==='affiliate',tone:({Music:'forest',Learning:'lilac',Lifestyle:'peach',Campus:'mint',Apps:'lime'})[topic]};}
+export function catalogue(ctx,now=Date.now()){
+ const own=founderLinks(ctx);
+ const configured=[['instagram','psy-instagram','PSY on Instagram','Projects, ideas and what comes next.','Lifestyle'],['whatsapp','founder-channel','PSY · Updates','New work and useful updates.','Campus'],['youtube','founder-music','PSY · Music','Find the latest releases on the channel.','Music'],['course','psy-courses','Learning by PSY','Explore the courses and find your next skill.','Learning'],['apps','psy-apps','Apps by PSY','Useful little additions to your everyday.','Apps']].filter(([k])=>own[k]&&own[k]!==platformHome[k]).map(([k,id,name,note,category])=>({id,name,note,category,url:own[k]}));
+ const approved=rows(ctx,'creator-submissions').filter(x=>typeof x.status==='string'&&x.status.toLowerCase()==='approved');
+ const campaigns=rows(ctx,'studio-campaigns').filter(x=>typeof x.status==='string'&&x.status.toLowerCase()==='approved'&&(x.page==='creators'||x.directory==='creators'||x.placement==='CREATORS-DIRECTORY'));
+ const all=[...campaigns.map(x=>normalize(x,'campaign-',now,ctx)),...approved.map(x=>normalize(x,'submission-',now,ctx)),...configured.map(x=>normalize(x,'',now,ctx))].filter(Boolean),urls=new Set();
+ return all.filter(x=>{if(urls.has(x.url))return false;urls.add(x.url);return true;});
+}

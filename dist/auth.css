@@ -1,0 +1,327 @@
+/* The shell alone owns the viewport. A taller form, expanded preview,
+   text zoom or an on-screen keyboard all use the document scroll. */
+.entry-page {
+  --entry-width: 27.5rem;
+  --entry-gutter: clamp(1.25rem, 4vw, 5rem);
+  --entry-space: 1.25rem;
+  --entry-control: 3.125rem;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--bg);
+}
+.entry-page:focus, .entry-sign-in h1:focus { outline: none }
+.entry-page :is(a,button,summary):focus-visible {
+  outline: 3px solid #61851e;
+  outline-offset: 4px;
+}
+.entry-story .brand:focus-visible,
+html[data-theme=dark] .entry-page :is(a,button,summary):focus-visible { outline-color: #bbdf64 }
+.entry-story, .entry-panel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--entry-space) + env(safe-area-inset-top,0px))
+           max(var(--entry-gutter),env(safe-area-inset-right,0px))
+           calc(var(--entry-space) + env(safe-area-inset-bottom,0px))
+           max(var(--entry-gutter),env(safe-area-inset-left,0px));
+  gap: var(--entry-space);
+}
+
+/* A compact version of the student portal's orbit motif. */
+.entry-story {
+  color: #f2f7ef;
+  background: #172d28;
+  padding-inline: max(calc((50vw - 35rem) / 2),var(--entry-gutter));
+}
+html[data-theme=dark] .entry-story { background: #132a23 }
+.entry-story > .brand {
+  align-self: flex-start;
+  font-size: 1.875rem;
+}
+.entry-story-main { margin-block: auto; min-width: 0 }
+.entry-story-main .entry-statement {
+  font-size: clamp(2.75rem,min(4.75vw,8.5svh),4.25rem);
+  font-weight: 800;
+  letter-spacing: -.055em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.entry-statement > span { display: block }
+.entry-statement > span:last-child { color: var(--lime) }
+.entry-story-copy {
+  font-size: clamp(1rem,1.35vw,1.25rem);
+  line-height: 1.55;
+  color: #c9d7ce;
+  text-wrap: pretty;
+  max-width: 36ch;
+  margin-block-start: 1.125rem;
+}
+html:not([data-language=en]) .entry-story-main .entry-statement {
+  font-size: clamp(2.125rem,min(3.8vw,7.4svh),3.625rem);
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+.entry-scene {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-block: clamp(1rem,4svh,3rem);
+  width: min(100%, 27rem, 51svh);
+  aspect-ratio: 1.92;
+  color: #132b25;
+}
+.entry-scene-line, .entry-scene-line::before, .entry-scene-line::after {
+  position: absolute;
+  border: 1px solid #d7e8d43b;
+  border-radius: 50%;
+}
+.entry-scene-line {
+  width: 94%;
+  height: 73%;
+  transform: rotate(-12deg);
+  z-index: -1;
+}
+.entry-scene-line::before { content: ""; inset: 12%; opacity: .48 }
+.entry-scene-line::after { content: ""; inset: -12% 25%; border-style: dashed; opacity: .6 }
+.entry-symbol, .entry-sticker {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 28%;
+  box-shadow: 0 5px 0 #0003, 0 18px 35px #091d1850;
+  transform: rotate(var(--tilt));
+}
+.entry-symbol { --tilt: -9deg; width: 27%; background: var(--lime) }
+.entry-symbol .brand-mark { transform: scale(1.55) }
+.entry-sticker { position: absolute; width: 14% }
+.entry-sticker .icon { width: 56%; height: 56%; stroke-width: 1.8 }
+.entry-notes { --tilt: -12deg; left: 3%; top: 35%; background: #fbfbf1 }
+.entry-play { --tilt: 12deg; right: 4%; top: 10%; background: var(--lilac); width: 17% }
+.entry-study { --tilt: 7deg; right: 18%; bottom: 5%; background: #ff947d }
+
+/* One intrinsic-width form, capped even on TV and ultrawide displays. */
+.entry-panel > * { width: 100%; max-width: var(--entry-width); margin-inline: auto; min-width: 0 }
+.entry-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.entry-panel-header > .brand, .entry-panel-header .display-label { display: none }
+.entry-panel-header > :is(.icon-button,.language-control) {
+  min-height: 44px;
+  min-width: 44px !important;
+  max-width: none;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+  font-size: .875rem;
+}
+.entry-panel-header > :is(.icon-button,.language-control):hover { background: var(--surface-2) }
+.entry-content { margin-block: auto }
+.entry-sign-in h1 {
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -.045em;
+  font-weight: 780;
+  text-wrap: balance;
+}
+html:not([data-language=en]) .entry-sign-in h1 { font-size: clamp(1.5rem, 2.1vw, 1.9rem) }
+.entry-availability, .entry-status, .entry-review-content p {
+  font-size: .875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.entry-availability {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+  margin: .5rem 0 var(--entry-space);
+}
+.entry-availability .icon { width: 1rem; height: 1rem }
+.entry-sign-in .button, .entry-field input, .entry-review > summary {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--entry-control);
+  font-size: 1rem;
+  line-height: 1.45;
+  padding: .625rem 1rem;
+  border-radius: 13px;
+}
+.entry-google > svg { flex: none }
+.entry-divider {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-block: var(--entry-space);
+  font-size: .875rem;
+  color: var(--muted);
+}
+.entry-divider::before, .entry-divider::after { content: ""; height: 1px; flex: 1; background: var(--line) }
+.entry-form, .entry-field { display: grid; gap: var(--entry-space); min-width: 0 }
+.entry-field { gap: .375rem }
+.entry-field label { font-size: .875rem; font-weight: 650 }
+.entry-label-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .5rem }
+.entry-recover {
+  font-size: .875rem;
+  color: var(--muted);
+  line-height: 1.5;
+  padding: 0;
+  min-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.entry-recover:hover { color: var(--ink) }
+.entry-field input {
+  display: block;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+.entry-field input:disabled { opacity: 1; background: var(--surface-2); cursor: not-allowed }
+.entry-field input::placeholder { opacity: 1; color: var(--muted) }
+.entry-status { margin-top: .75rem; text-wrap: pretty }
+.entry-page [hidden] { display: none !important }
+
+/* No credentials are accepted in this private build. Make the usable
+   "Explore COMMON" action clear without making the role menu public. */
+.entry-review { margin-top: .75rem }
+.entry-review > summary {
+  justify-content: space-between;
+  gap: .5rem;
+  cursor: pointer;
+  list-style: none;
+  color: #132b25;
+  background: var(--lime);
+  font-weight: 700;
+}
+.entry-review > summary::-webkit-details-marker { display: none }
+.entry-review > summary > span { display: flex; align-items: center; gap: .625rem }
+.entry-review > summary .icon { width: 20px; height: 20px }
+.entry-review[open] > summary > .icon { transform: rotate(180deg) }
+.entry-review-content p { margin-block: .75rem }
+.entry-review-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,11rem),1fr));
+  gap: .5rem;
+}
+.entry-review-options button {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  padding: .625rem .75rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 13px;
+  text-align: left;
+  font-size: .875rem;
+  font-weight: 650;
+}
+.entry-review-options button > span { display: flex; color: var(--muted) }
+.entry-review-options .icon { width: 18px; height: 18px }
+.entry-review-options button:hover { border-color: var(--muted); background: var(--surface-2) }
+.entry-review-options button:disabled { opacity: .7; cursor: wait }
+.entry-review-content .entry-review-error { color: #a62f22 }
+html[data-theme=dark] .entry-review-error { color: #ffb9a7 }
+.entry-legal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  padding-block-start: .375rem;
+  border-block-start: 1px solid var(--line);
+}
+.entry-legal a {
+  font-size: .875rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  text-underline-offset: 4px;
+}
+.entry-legal a:hover { text-decoration: underline; color: var(--ink) }
+
+/* Keep the consent card away from the sign-in and preview controls. */
+body[data-route=auth] #app { padding-bottom: 0 }
+body[data-route=auth] .entry-page :is(input,button,summary,a) { scroll-margin-bottom: .75rem }
+@media (min-width: 881px) {
+  body[data-route=auth] #common-cookie-banner {
+    display: grid;
+    gap: 12px;
+    left: 0;
+    right: 50%;
+    width: min(calc(50vw - 40px),35rem);
+    margin-inline: auto;
+    padding: 18px;
+    max-height: 46svh;
+    overflow: auto;
+  }
+  body[data-route=auth] .entry-story { padding-bottom: max(var(--entry-space),var(--trust-banner-space,0px)) }
+  body[data-route=auth] .trust-banner-actions { grid-template-columns: 1fr 1fr auto; gap: 6px; margin: 0 }
+  body[data-route=auth] .trust-banner-actions .button { min-width: 0; padding: 8px }
+  body[data-route=auth] .trust-customize { grid-column: auto }
+}
+@media (max-width: 880px) {
+  .entry-page {
+    grid-template-columns: minmax(0,1fr);
+    min-height: calc(100svh - var(--trust-banner-space,0px));
+  }
+  .entry-story { display: none }
+  .entry-panel-header > .brand { display: inline-flex; margin-right: auto; font-size: 1.55rem; gap: .375rem }
+  .entry-sign-in h1 { font-size: clamp(1.625rem,6.6vw,2rem) }
+  body[data-route=auth] #common-cookie-banner {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    width: min(calc(100% - 1.5rem),32rem);
+    margin: 0 auto calc(1rem + env(safe-area-inset-bottom,0px));
+    padding: 1rem;
+  }
+}
+@media (max-height: 800px), (max-width: 560px) {
+  .entry-page { --entry-space: 1rem; --entry-control: 3rem }
+  .entry-sign-in .button, .entry-field input, .entry-review > summary { padding-block: .5rem }
+  .entry-field { gap: .25rem }
+  .entry-sign-in h1 { font-size: 1.875rem }
+  html:not([data-language=en]) .entry-sign-in h1 { font-size: 1.625rem }
+  .entry-legal { gap: 0 .875rem }
+}
+@media (max-height: 740px) {
+  .entry-page { --entry-space: .75rem; --entry-control: 2.75rem }
+  .entry-scene { width: min(100%, 18rem); margin-block: 1.25rem }
+  .entry-symbol .brand-mark { transform: scale(1.23) }
+  .entry-story-main .entry-statement { font-size: 3rem }
+  .entry-legal { padding-top: 0 }
+}
+@media (max-height: 660px) {
+  .entry-page { --entry-space: .625rem }
+  .entry-story-main .entry-scene { display: none }
+}
+@media (max-width: 440px) {
+  .entry-page { --entry-gutter: 1rem }
+  .entry-panel-header { gap: .375rem }
+  .entry-legal { gap: 0 .75rem }
+}
+@media (max-width: 359px) {
+  .entry-panel-header > .brand { font-size: 1.375rem }
+  .entry-panel-header > .theme-toggle { display: none }
+}
+@media (max-height: 875px) and (min-width: 881px) {
+  body:has(#common-cookie-banner) .entry-scene { display: none }
+}
+@media (prefers-reduced-motion: no-preference) and (hover:hover) {
+  html:not([data-reduce-motion=true],[data-data-saver=true]) .entry-page :is(.entry-symbol,.entry-sticker,.entry-google svg,.entry-review .icon,.entry-review > summary) {
+    transition: transform .18s ease-out;
+  }
+  html:not([data-reduce-motion=true],[data-data-saver=true]) .entry-scene:hover :is(.entry-symbol,.entry-sticker) { transform: rotate(0) translateY(-3px) }
+  html:not([data-reduce-motion=true],[data-data-saver=true]) .entry-google:hover svg { transform: scale(1.08) }
+  html:not([data-reduce-motion=true],[data-data-saver=true]) .entry-review > summary:hover { transform: translateY(-2px) }
+  html:not([data-reduce-motion=true],[data-data-saver=true]) .entry-review-options button:hover .icon { transform: rotate(-8deg) }
+}

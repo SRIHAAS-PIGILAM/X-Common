@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const source=readFileSync(new URL('../dist/core.js',import.meta.url),'utf8');
+const setter=source.slice(source.indexOf('async function setPrefs(patch){'),source.indexOf('\napplyPrefs();',source.indexOf('async function setPrefs(patch){')));
+const sections=source.slice(source.indexOf('function localeSections('),source.indexOf('function ensureLocales('));
+function fixture(){let releaseFirst;const calls=[];let first=true;const context=vm.createContext({state:{prefs:{language:'en',reduceMotion:false,theme:'light'}},preferenceRequest:0,route:'home',validLanguage:x=>x,prepareLocale:(lang,sections)=>{calls.push({lang,sections:[...sections]});if(first&&lang==='te'){first=false;return new Promise(r=>releaseFirst=r)}return Promise.resolve()},applyPrefs(){},applyLanguageMetadata(){},save(){},toast(){},translateDOM(){},$:()=>null,window:{dispatchEvent(){}},CustomEvent:class{constructor(type,options){this.type=type;this.detail=options?.detail}}});vm.runInContext(sections+setter+';globalThis.set=setPrefs;',context);return{context,calls,release:()=>releaseFirst()}}
+test('choosing the currently committed language cancels an older lazy language request',async()=>{const h=fixture();const pending=h.context.set({language:'te'});await h.context.set({language:'en'});h.release();await pending;assert.equal(h.context.state.prefs.language,'en');assert.equal(h.context.preferenceRequest,2)});
+test('a route change during language loading prepares the new page catalog before committing',async()=>{const h=fixture();const pending=h.context.set({language:'te'});h.context.route='creators';h.release();await pending;assert.equal(h.context.state.prefs.language,'te');assert.ok(h.calls.some(c=>c.sections.includes('discovery')));assert.equal(h.calls.at(-1).sections[0],'discovery')});
+test('a theme update during language loading is preserved',async()=>{const h=fixture();const pending=h.context.set({language:'te'});await h.context.set({theme:'dark'});h.release();await pending;assert.equal(h.context.state.prefs.theme,'dark');assert.equal(h.context.state.prefs.language,'te')});

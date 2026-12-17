@@ -1,0 +1,7 @@
+// Browser-local workspace separation. Server authorization is a separate integration.
+const personal=new Set(['saved','activity','profile','notes','tasks','focus-state','stopwatch-state','personal-goals','campus-drafts','report-drafts','roadmap-progress','followed-clubs','campus-vote','campus-reactions','creator-submissions','founder-contact','support-draft','support-drafts','partnerDraft','feedbackDraft','notifications','notification-prefs','contact-draft','studio-vendor-profile']);
+export const isPersonalKey=key=>personal.has(key)||key.startsWith('game-best-');
+export function spaceId(session){if(!session?.role||!session.profile?.email)return 'guest';const text=session.role+':'+session.profile.email.trim().toLowerCase();let h=2166136261;for(const c of text)h=Math.imul(h^c.charCodeAt(0),16777619);return session.role+'-'+(h>>>0).toString(36)}
+export function storageKey(key,session){return isPersonalKey(key)?'common-v6-space-'+spaceId(session)+'-'+key:'common-v2-'+key}
+export function readStored(storage,key,session){const value=storage.getItem(storageKey(key,session));if(value!==null||!isPersonalKey(key)||!session)return value;const owner=storage.getItem('common-v6-legacy-owner');return owner===spaceId(session)?storage.getItem('common-v2-'+key):null}
+export function claimLegacySpace(storage,session){if(!storage.getItem('common-v6-legacy-owner'))storage.setItem('common-v6-legacy-owner',session?spaceId(session):'unassigned')}

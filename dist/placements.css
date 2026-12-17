@@ -1,0 +1,117 @@
+/* Placement geometry follows actual eligible inventory. */
+.site-grid {
+  --rail-width: clamp(152px, 10.55vw, 180px);
+  --rail-gap: clamp(20px, 1.65vw, 32px);
+  --content-width: clamp(1160px, 72vw, 1420px);
+  --band-inset: 20px;
+}
+@media (min-width:1320px) {
+  .site-grid.has-left.has-right {
+    grid-template-columns: var(--rail-width) minmax(0,var(--content-width)) var(--rail-width);
+    gap: var(--rail-gap);
+  }
+  .site-grid.has-left:not(.has-right) {
+    grid-template-columns: var(--rail-width) minmax(0,var(--content-width));
+    gap: var(--rail-gap);
+  }
+  .site-grid.has-right:not(.has-left) {
+    grid-template-columns: minmax(0,var(--content-width)) var(--rail-width);
+    gap: var(--rail-gap);
+  }
+  .site-grid:is(.no-rails,.private-view,.content-only) {
+    grid-template-columns: minmax(0,var(--content-width));
+    gap: 0;
+  }
+}
+.site-grid .side-rail {
+  /* Hidden used to make this a scroll container and break sticky cards. */
+  overflow:clip;
+  padding:0;
+}
+.site-grid .side-rail .rail-stack {inset:var(--band-inset) 0 20px}
+.rail-stack .rail-unit {flex:0 1 auto}
+.rail-stack .rail-unit+.rail-unit {margin-top:32px}
+.rail-stack .rail-unit>.promo-rail {top:calc(var(--header-h,78px) + var(--band-inset));margin:0}
+@media (max-height:490px) {
+  .rail-stack .rail-unit>.promo-rail {position:static}
+}
+
+/* The tallest message sets a stable, intrinsic playlist height. No hidden
+   supporting text, clipped offers or changes of height between transitions. */
+html .site-grid .promo-window {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  height:auto;
+  min-height:118px;
+}
+html .site-grid .promo-rail .promo-window {min-height:clamp(260px,35vh,330px)}
+.site-grid .promo-slide {position:relative;grid-area:1/1;min-width:0}
+.site-grid .promo-link {padding:21px 24px;gap:16px;align-content:center}
+.site-grid .promo-rail .promo-link {padding:21px 16px 18px;gap:14px}
+.site-grid .promo-rail .promo-symbol {font-size:2.35rem;margin:2px 0 5px}
+.site-grid .promo-rail .promo-copy {width:100%;max-width:100%}
+html .site-grid .promo-rail .promo-copy strong {
+  font-size:clamp(1.1rem,1.23vw,1.36rem);
+  overflow-wrap:break-word;
+  word-break:normal;
+  line-height:1.23;
+  text-wrap:balance;
+}
+.site-grid .promo-rail .promo-body {display:block;font-size:.875rem;overflow-wrap:break-word}
+.site-grid .promo-rail .promo-cta {
+  font-size:.875rem;
+  border-color:color-mix(in srgb,currentColor 29%,transparent);
+  line-height:1.42;
+}
+.promo-inline .promo-copy,.promo-inline .promo-cta {overflow-wrap:break-word}
+.promo-inline .promo-cta {white-space:normal;max-width:18ch}
+.promo-inline .promo-body {font-size:.9375rem;line-height:1.5}
+.promo-link:focus-visible,.sponsor-card:focus-visible {outline:3px solid currentColor;outline-offset:-5px}
+.site-grid .promo-label,.site-grid .sponsor-card .partner {
+  font-size:.8125rem;
+  text-transform:none;
+  letter-spacing:normal;
+}
+.site-grid .sponsor-band {margin-top:var(--band-inset);margin-bottom:clamp(20px,1.6vw,28px)}
+.site-grid .sponsor-band-mount:has(.sponsor-band)+#page>.home-hero {padding-top:0}
+.site-grid .sponsor-viewport,.site-grid .sponsor-card {border-radius:17px}
+html .site-grid .sponsor-band .sponsor-card {
+  gap:9px;
+  padding:20px clamp(17px,1.4vw,24px);
+  min-height:clamp(128px,15vh,156px);
+  width:var(--ad-width,300px);
+  flex:none;
+  overflow-wrap:break-word;
+}
+html .site-grid .sponsor-band .sponsor-card strong {
+  max-width:23ch;
+  font-size:clamp(1.2rem,1.34vw,1.52rem);
+  line-height:1.18;
+  text-wrap:balance;
+}
+html .site-grid .sponsor-card .ad-bottom {font-size:.9375rem;max-width:36ch;line-height:1.45}
+.site-grid .sponsor-card .ad-art {font-size:4.5rem;top:12%;right:12px;opacity:.085}
+.site-grid .sponsor-band[data-motion=manual] .sponsor-viewport {scroll-snap-type:none}
+
+/* Wrapper names predate .promo-inline. Match the live structure and leave
+   empty mounts out of layout, including the tool and arcade content grids. */
+.site-grid :is(.t-mobile-sponsor,.t-workspace-sponsor,.arc-grid-sponsor,.arc-discovery-ad,.arc-after-play-sponsor,.cm-inline-ad):has(.promo-inline) {
+  display:block!important;
+  grid-column:1/-1;
+}
+.site-grid .cm-roadmap-grid>.ad-mount:has(.promo-inline) {display:block}
+.site-grid :is(.t-mobile-sponsor,.t-workspace-sponsor,.arc-grid-sponsor,.arc-discovery-ad,.arc-after-play-sponsor,.cm-roadmap-grid) .promo-inline {
+  margin:clamp(18px,2vw,32px) 0;
+}
+.site-grid .ad-mount:empty,.site-grid .sponsor-band-mount:empty {display:none!important}
+@media (max-width:767px) {
+  .site-grid {--band-inset:16px}
+  html .site-grid .sponsor-band .sponsor-card {padding:16px 18px;min-height:122px;gap:7px}
+  html .site-grid .sponsor-band .sponsor-card strong {font-size:1.15rem}
+  html .site-grid .sponsor-card .ad-bottom {font-size:.875rem;line-height:1.46}
+  .site-grid .promo-inline .promo-link {padding:18px;gap:12px;grid-template-columns:28px minmax(0,1fr)}
+  .site-grid .promo-inline .promo-cta {grid-column:2;max-width:none}
+  .site-grid .promo-inline .promo-symbol {font-size:1.8rem}
+  .site-grid .promo-inline .promo-body {font-size:.875rem}
+  .site-grid .promo-inline .ad-creative-image {width:28px;height:28px}
+}
